@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://cngmchgbod5pn"]
+
+[ext_resource type="Texture2D" uid="uid://cnml83ekrfgix" path="res://assets/wp-black.png" id="1_cl4v8"]
+[ext_resource type="PackedScene" uid="uid://67phljklbws" path="res://scenes/character.tscn" id="1_oj7lo"]
+
+[sub_resource type="GDScript" id="GDScript_mp2m0"]
+resource_name = "timer"
+script/source = "extends Label
+
+var eltelt_ido: float = 0.0
+
+func _process(delta: float) -> void:
+	eltelt_ido += delta
+	text = \"Time: %.2f s\" % eltelt_ido
+	Global.utolso_szoveg = text
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wiwf3"]
+size = Vector2(20, 669)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8awdy"]
+size = Vector2(1193, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcuy0"]
+size = Vector2(1186, 27.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_28wd8"]
+size = Vector2(44, 714.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2p87t"]
+size = Vector2(1016, 63)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cl4v8"]
+size = Vector2(1062.5, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8y67"]
+size = Vector2(72, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp2m0"]
+size = Vector2(61.5, 97)
+
+[node name="Node2D" type="Node2D" unique_id=967975214]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1576759629]
+position = Vector2(4959.9995, 3252)
+scale = Vector2(400, 126)
+texture = ExtResource("1_cl4v8")
+
+[node name="TimerLabel" type="Label" parent="." unique_id=91572514]
+offset_left = 139.0
+offset_top = 561.0
+offset_right = 179.0
+offset_bottom = 587.0
+text = "Time: error"
+script = SubResource("GDScript_mp2m0")
+
+[node name="Node2D" parent="." unique_id=838276862 instance=ExtResource("1_oj7lo")]
+position = Vector2(25, 61)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1713970616]
+position = Vector2(-8, 324.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1757276543]
+shape = SubResource("RectangleShape2D_wiwf3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=747359853]
+position = Vector2(594.5, -341)
+shape = SubResource("RectangleShape2D_8awdy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=330809013]
+position = Vector2(585, 337.75)
+shape = SubResource("RectangleShape2D_lcuy0")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1920148501]
+position = Vector2(1174, 17.25)
+shape = SubResource("RectangleShape2D_28wd8")
+
+[node name="map" type="StaticBody2D" parent="." unique_id=352074759 groups=["halal"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map" unique_id=1872876199]
+position = Vector2(500, 143)
+shape = SubResource("RectangleShape2D_2p87t")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D" unique_id=1783918286]
+offset_left = -501.0
+offset_top = -39.0
+offset_right = 552.0
+offset_bottom = 36.0
+text = "=============================================================================================================|
+=============================================================================================================|
+=============================================================================================================|"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map" unique_id=1439903486]
+position = Vector2(615, 260)
+shape = SubResource("RectangleShape2D_cl4v8")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D2" unique_id=2076869716]
+offset_left = -529.0
+offset_top = -34.0
+offset_right = 524.0
+offset_bottom = 41.0
+text = "|===================================================================================================================
+|===================================================================================================================
+|==================================================================================================================="
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map" unique_id=838434550]
+position = Vector2(537, 442)
+shape = SubResource("RectangleShape2D_cl4v8")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D3" unique_id=1718293129]
+offset_left = -523.0
+offset_top = -40.0
+offset_right = 36.0
+offset_bottom = -17.0
+text = "==================================================================================================================|
+==================================================================================================================|
+==================================================================================================================|"
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="map" unique_id=2006552319]
+position = Vector2(44, 380)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D4" unique_id=1816720508]
+offset_left = -36.0
+offset_top = -25.0
+offset_right = 38.0
+offset_bottom = 24.0
+text = "=======|
+=======|"
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="map" unique_id=267889932]
+position = Vector2(177, 321)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D5" unique_id=150674948]
+offset_left = -36.0
+offset_top = -23.0
+offset_right = 38.0
+offset_bottom = 26.0
+text = "|======|
+|======|"
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="map" unique_id=985033581]
+position = Vector2(310, 382)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D6" unique_id=335456972]
+offset_left = -36.0
+offset_top = -25.0
+offset_right = 38.0
+offset_bottom = 24.0
+text = "|======|
+|======|"
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="map" unique_id=459884666]
+position = Vector2(470, 320)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D7" unique_id=934673627]
+offset_left = -36.0
+offset_top = -25.0
+offset_right = 38.0
+offset_bottom = 24.0
+text = "|======|
+|======|"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="map" unique_id=1267146408]
+position = Vector2(607, 379)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D8" unique_id=1770061849]
+offset_left = -37.0
+offset_top = -27.0
+offset_right = 37.0
+offset_bottom = 22.0
+text = "|======|
+|======|"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="map" unique_id=852258682]
+position = Vector2(849, 321)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D9" unique_id=2038707973]
+offset_left = -37.0
+offset_top = -27.0
+offset_right = 37.0
+offset_bottom = 22.0
+text = "|======|
+|======|"
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="map" unique_id=1084906726]
+position = Vector2(1031, 385)
+shape = SubResource("RectangleShape2D_j8y67")
+
+[node name="Label" type="Label" parent="map/CollisionShape2D10" unique_id=755752112]
+offset_left = -37.0
+offset_top = -27.0
+offset_right = 37.0
+offset_bottom = 22.0
+text = "|======|
+|======|"
+metadata/_edit_use_anchors_ = true
+
+[node name="teleport" type="StaticBody2D" parent="." unique_id=762253072 groups=["teleport"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="teleport" unique_id=1228670953]
+position = Vector2(87, 571)
+shape = SubResource("RectangleShape2D_mp2m0")
+
+[node name="Label" type="Label" parent="teleport/CollisionShape2D" unique_id=356867946]
+offset_left = -31.0
+offset_top = -50.0
+offset_right = 32.0
+offset_bottom = 51.0
+text = "[----------]
+[----------]
+[----------]
+[----------]"
+
+[node name="Label" type="Label" parent="teleport" unique_id=810166783]
+offset_left = 69.0
+offset_top = 494.0
+offset_right = 109.0
+offset_bottom = 517.0
+text = "END"
